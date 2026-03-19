@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shviii ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+#text {
+  margin-top: 20px;
+  white-space: pre-line;
+  font-size: 16px;
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* fade */
+.fade {
+  animation: fadeIn 1s;
+}
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey Shviii ❤️</h1>
+
+  <p>👉 First click Play Our Song 🎶</p>
+
+  <button onclick="playMusic()">🎶 Play Our Song</button><br>
+
+  <button onclick="next()">Click Me 💌</button>
+
+  <div id="text"></div>
+</div>
+
+<script>
+
+// 🎶 MUSIC FUNCTION
+let musicStarted = false;
+
+function playMusic() {
+  if (!musicStarted) {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/mt9xg0mmt28?autoplay=1&loop=1&playlist=mt9xg0mmt28";
+    iframe.width = "0";
+    iframe.height = "0";
+    iframe.allow = "autoplay";
+    document.body.appendChild(iframe);
+    musicStarted = true;
+  }
+}
+
+// ❤️ STORY
+let step = 0;
+let gameStep = 0;
+let gameStarted = false;
+
+const messages = [
+
+`Step 1 💖
+21/03/2024…
+Best decision of my life 🥺❤️`,
+
+`Step 2 🌍
+Long distance… fights…
+But still YOU stayed ❤️
+Hattttt 😤❤️`,
+
+`Step 3 💕
+The way you care for me…
+No one ever did like you ❤️`,
+
+`Step 4 📍
+Sardar Baug 🌸
+Pink tshirt, maroon scarf, blue jeans…
+Our first hug 🤗`,
+
+`Step 5 💋
+25/09/2024…
+Our first kiss 😭❤️
+Tu bohot achi hai kissing mein 😭❤️
+Sidhe bache ko bigaad diya tune 😤😂`,
+
+`Step 6 ❤️
+Agar tu HR ban jaye…
+Cabin mein makeout yaad rakhna 😤❤️😂
+
+Mayank ke daant toh tutenge 😤😂
+
+Mujhe tujhpe full trust hai ❤️
+Tu meri hai na? 🥺
+
+Let’s go to cafes ☕
+And make memories…
+
+I will never leave you ❤️
+
+Tum se hi din hota hai 🎶❤️`
+];
+
+function next() {
+
+  if (step < messages.length) {
+    const textDiv = document.getElementById("text");
+    textDiv.classList.remove("fade");
+    void textDiv.offsetWidth;
+    textDiv.classList.add("fade");
+
+    textDiv.innerText = messages[step];
+    step++;
+  } 
+  else if (!gameStarted) {
+    startGame();
+  }
+}
+
+// 🎮 GAME
+function startGame() {
+  gameStarted = true;
+  document.getElementById("text").innerHTML = `
+🎮 GAME TIME 😏❤️<br><br>
+Guess a food we can eat anytime 😋<br><br>
+<button onclick="gameFlow()">Start Guessing 😄</button>
+`;
+}
+
+function gameFlow() {
+  const text = document.getElementById("text");
+
+  if (gameStep === 0) {
+    text.innerHTML = `
+You: Pav Bhaji 😋<br><br>
+Me: Nooooooo 😭😂 wrongggg!
+`;
+    gameStep++;
+  } 
+  else if (gameStep === 1) {
+    text.innerHTML = `
+You: Pani Puriiiiiiii 😍🔥<br><br>
+Me: YESSSSSSS 😭❤️🎉
+`;
+    gameStep++;
+  } 
+  else if (gameStep === 2) {
+    text.innerHTML = `
+💥 YOU WON 💥<br><br>
+Next time we meet = KISS 💋 😤❤️<br><br>
+No excuses 😏❤️
+`;
+  }
+}
+
+// 💖 FLOATING HEARTS
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+</script>
+
+</body>
+</html>
